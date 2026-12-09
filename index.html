@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>색소폰 롱톤·음정 연습</title>
+<meta name="description" content="소프라노·알토·테너·바리톤 색소폰 롱톤과 음정 훈련. 실시간 튜너, 메트로놈, 기준음(드론), 주법·운지 팁을 한 화면에서.">
+<meta name="theme-color" content="#f8f4ec">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="색소폰 연습">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="tab-lt cover-open">
+
+<!-- ══════════════ 표지 화면 ══════════════ -->
+<div class="cover" id="coverScreen" role="dialog" aria-label="색소폰 롱톤·음정 훈련 시작 화면">
+  <div class="cover-inner">
+    <p class="cover-eyebrow">매일 10분 · 고른 소리</p>
+
+    <div class="cover-art" aria-hidden="true">
+      <svg viewBox="0 0 260 220" width="100%" height="100%">
+        <ellipse cx="130" cy="112" rx="113" ry="99" fill="#d5f6eb"/>
+        <circle cx="34" cy="44" r="6" fill="#ffd166"/>
+        <circle cx="228" cy="66" r="5" fill="#ef6c5a"/>
+        <circle cx="212" cy="182" r="6" fill="#7fe0c8"/>
+        <circle cx="52" cy="166" r="4" fill="#9ad9ff"/>
+
+        <g class="note note-a" fill="#ef6c5a">
+          <circle cx="38" cy="92" r="8"/>
+          <rect x="43.5" y="62" width="3.6" height="30" rx="1.8"/>
+          <path d="M44 62c9 3 14 8 14 15-4-5-8-7-14-7z"/>
+        </g>
+        <g class="note note-b" fill="#3aa6d8">
+          <circle cx="216" cy="120" r="7"/>
+          <rect x="221" y="94" width="3.4" height="26" rx="1.7"/>
+          <path d="M221 94c8 3 13 7 13 14-4-4-8-6-13-6z"/>
+        </g>
+        <g class="note note-c" fill="#f0b429">
+          <circle cx="72" cy="40" r="6"/>
+          <rect x="76" y="18" width="3" height="22" rx="1.5"/>
+        </g>
+
+        <ellipse cx="136" cy="197" rx="62" ry="9" fill="#b7e7d9"/>
+
+        <path d="M158 40c6 26 4 50-2 70-4 15-10 28-20 38-14 14-38 12-50-2-11-13-7-34 10-42"
+              fill="none" stroke="#0f7f6c" stroke-width="27" stroke-linecap="round"/>
+        <path d="M93 152c-15 4-29-3-31-16-3-15 9-27 26-27 15 0 25 10 25 25 0 10-9 16-20 18z"
+              fill="#f5b820" stroke="#cf9209" stroke-width="4"/>
+        <ellipse cx="76" cy="128" rx="14" ry="9" transform="rotate(-28 76 128)" fill="#0a5347"/>
+        <circle cx="150" cy="76" r="6" fill="#8fe3cd"/>
+        <circle cx="148" cy="98" r="6" fill="#8fe3cd"/>
+        <circle cx="146" cy="120" r="6" fill="#8fe3cd"/>
+        <rect x="152" y="18" width="17" height="26" rx="7" fill="#f5b820" stroke="#cf9209" stroke-width="3" transform="rotate(8 160 31)"/>
+
+        <circle cx="150" cy="80" r="8" fill="#fff"/>
+        <circle cx="151.5" cy="80.5" r="4" fill="#10312c"/>
+        <circle cx="168" cy="78" r="8" fill="#fff"/>
+        <circle cx="169.5" cy="78.5" r="4" fill="#10312c"/>
+        <path d="M154 92c4 4 10 4 14 0" stroke="#0a4a3f" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="145" cy="94" rx="5" ry="3" fill="#ff9e8f" opacity=".8"/>
+        <ellipse cx="173" cy="91" rx="5" ry="3" fill="#ff9e8f" opacity=".8"/>
+      </svg>
+    </div>
+
+    <h1 class="cover-title"><span class="ct-emoji" aria-hidden="true">🎷</span> 색소폰<br><em>롱톤 · 음정 훈련</em></h1>
+    <p class="cover-sub">소프라노 · 알토 · 테너 · 바리톤<br>튜너와 메트로놈을 한 화면에</p>
+
+    <button class="cover-start" id="coverStart"><span aria-hidden="true">🎷</span> 연습 시작하기</button>
+    <div class="cover-links">
+      <button data-go="tuner"><span aria-hidden="true">🎯</span> 정밀 튜너</button>
+      <button data-go="metro"><span aria-hidden="true">⏱️</span> 메트로놈</button>
+    </div>
+    <p class="cover-foot">로그인 없이 · 모든 소리는 이 기기 안에서만</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="100%" height="100%">
+          <circle cx="24" cy="24" r="23.5" fill="#d5f6eb"/>
+          <g transform="translate(2.5,4.5) scale(0.165)">
+            <path d="M158 40c6 26 4 50-2 70-4 15-10 28-20 38-14 14-38 12-50-2-11-13-7-34 10-42"
+                  fill="none" stroke="#0d7a68" stroke-width="27" stroke-linecap="round"/>
+            <path d="M93 152c-15 4-29-3-31-16-3-15 9-27 26-27 15 0 25 10 25 25 0 10-9 16-20 18z"
+                  fill="#f5b820" stroke="#c98a10" stroke-width="4"/>
+            <ellipse cx="76" cy="128" rx="14" ry="9" transform="rotate(-28 76 128)" fill="#0a5347"/>
+            <circle cx="150" cy="76" r="7" fill="#8fe3cd"/>
+            <circle cx="148" cy="98" r="7" fill="#8fe3cd"/>
+            <circle cx="146" cy="120" r="7" fill="#8fe3cd"/>
+            <rect x="152" y="18" width="17" height="26" rx="7" fill="#f5b820" stroke="#c98a10" stroke-width="3" transform="rotate(8 160 31)"/>
+            <circle cx="150" cy="80" r="7" fill="#fff"/>
+            <circle cx="151.5" cy="80.5" r="3.6" fill="#10312c"/>
+            <circle cx="168" cy="78" r="7" fill="#fff"/>
+            <circle cx="169.5" cy="78.5" r="3.6" fill="#10312c"/>
+          </g>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <p class="eyebrow">매일 10분, 고른 소리</p>
+        <p class="app-title">색소폰 롱톤·음정</p>
+      </div>
+    </div>
+    <button class="home-btn" id="homeBtn" aria-label="표지 화면으로 돌아가기"><span aria-hidden="true">🏠</span></button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="연습 종류">
+    <button class="tab is-on" role="tab" id="tab-lt" aria-controls="panel-lt" aria-selected="true" data-tab="lt">
+      <span class="tab-ico" aria-hidden="true">🎷</span><span class="tab-txt">롱톤·음정</span>
+    </button>
+    <button class="tab" role="tab" id="tab-tuner" aria-controls="panel-tuner" aria-selected="false" tabindex="-1" data-tab="tuner">
+      <span class="tab-ico" aria-hidden="true">🎯</span><span class="tab-txt">정밀 튜너</span>
+    </button>
+    <button class="tab" role="tab" id="tab-metro" aria-controls="panel-metro" aria-selected="false" tabindex="-1" data-tab="metro">
+      <span class="tab-ico" aria-hidden="true">⏱️</span><span class="tab-txt">메트로놈</span>
+    </button>
+    <button class="tab" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" tabindex="-1" data-tab="guide">
+      <span class="tab-ico" aria-hidden="true">📚</span><span class="tab-txt">주법·운지 팁</span>
+    </button>
+  </nav>
+
+  <main id="main">
+
+    <!-- ══════════════ 1. 롱톤·음정 ══════════════ -->
+    <section class="panel panel-lt" id="panel-lt" role="tabpanel" aria-labelledby="tab-lt" tabindex="0">
+
+      <div id="ltPractice">
+
+        <div class="practice-bar">
+          <p class="practice-sum">
+            <b id="sumMain">알토(E♭) · 8박 롱톤</b>
+            <span id="sumSub">72 BPM · 4/4 · A=442Hz</span>
+          </p>
+          <button class="setup-open" id="openSetup" aria-controls="ltSetup" aria-expanded="false">
+            <span aria-hidden="true">⚙️</span> 설정
+          </button>
+        </div>
+
+        <div class="tgt-card" id="tgtCard">
+          <div class="tgt-row">
+            <div class="tgt-name">
+              <span id="tgtKo">솔</span><span class="tgt-sci" id="tgtSci">(G4)</span>
+            </div>
+            <div class="tgt-real">실음 <b id="tgtReal">B♭3</b><span class="tgt-hz" id="tgtHz">116.5 Hz</span></div>
+          </div>
+
+          <div class="gauge" id="gGauge" role="img" aria-label="목표음과의 음정 차이 게이지, 왼쪽 −50센트에서 오른쪽 +50센트">
+            <span class="g-band" aria-hidden="true"></span>
+            <span class="g-zero" aria-hidden="true"></span>
+            <span class="g-fill" id="gFill" aria-hidden="true"></span>
+            <span class="g-mark" id="gMark" aria-hidden="true"></span>
+            <span class="g-scale" aria-hidden="true"><i>−50</i><i>0</i><i>+50</i></span>
+          </div>
+
+          <div class="gauge-foot">
+            <span class="state" id="ltState">마이크를 켜 주세요</span>
+            <span class="stab" id="ltStab">흔들림 —</span>
+          </div>
+
+          <div class="trace-box" id="ltTraceBox">
+            <canvas class="trace" id="ltTrace" aria-hidden="true"></canvas>
+            <span class="trace-hint" id="ltHint">마이크를 켜고 소리를 내면<br>음정 흔들림이 여기에 그려져요</span>
+          </div>
+        </div>
+
+        <div class="beat-wrap">
+          <div class="beats" id="ltBeats" aria-hidden="true"></div>
+          <span class="beat-txt" id="ltBeatTxt">대기</span>
+        </div>
+        <div class="hold-bar" aria-hidden="true"><i id="ltFill"></i></div>
+
+        <button class="play-btn" id="ltStart" aria-pressed="false">
+          <span class="pb-ico" id="ltStartIco" aria-hidden="true">▶</span>
+          <span class="pb-txt" id="ltStartTxt">롱톤 시작</span>
+        </button>
+
+        <p class="result" id="ltResult" hidden></p>
+
+        <div class="note-row">
+          <button class="nbtn" id="noteMinus" aria-label="목표음 반음 내리기">−<small>반음</small></button>
+          <button class="nbtn ref" id="refPlay">
+            <span class="nb-ico" aria-hidden="true">🔔</span>
+            <span>기준음</span>
+            <small>2초 듣기</small>
+          </button>
+          <button class="nbtn" id="notePlus" aria-label="목표음 반음 올리기">＋<small>반음</small></button>
+        </div>
+
+        <div class="tog-row">
+          <button class="tog is-on" id="qMetro" aria-pressed="true">🔊 메트로놈</button>
+          <button class="tog" id="qDrone" aria-pressed="false">🎵 기준음</button>
+          <button class="tog" id="ltMic" aria-pressed="false">🎤 마이크</button>
+        </div>
+      </div>
+
+      <!-- ⚙️ 연습 설정 -->
+      <div class="setup" id="ltSetup" hidden>
+        <div class="setup-head">
+          <h2>⚙️ 연습 설정</h2>
+          <button class="setup-back" id="closeSetupTop">🎷 바로 연습하기</button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-h"><span class="num">1</span> 악기</h3>
+          <div class="inst-grid" role="group" aria-label="악기 선택">
+            <button class="inst" data-inst="soprano"><b>소프라노</b><span>B♭</span></button>
+            <button class="inst" data-inst="alto"><b>알토</b><span>E♭</span></button>
+            <button class="inst" data-inst="tenor"><b>테너</b><span>B♭</span></button>
+            <button class="inst" data-inst="bari"><b>바리톤</b><span>E♭</span></button>
+          </div>
+          <p class="hint" id="instHint">알토(E♭): 기보음이 실음보다 장6도 위 · 기보 B♭3 ~ F♯6</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-h"><span class="num">2</span> 롱톤 길이</h3>
+          <div class="seg" role="group" aria-label="롱톤 길이">
+            <button class="seg-btn" data-hold="4">4박</button>
+            <button class="seg-btn" data-hold="8">8박</button>
+            <button class="seg-btn" data-hold="12">12박</button>
+            <button class="seg-btn" data-hold="16">16박</button>
+            <button class="seg-btn" data-hold="0">자유</button>
+          </div>
+          <p class="hint" id="holdHint">72 BPM이면 8박은 약 6.7초입니다. 자유는 멈출 때까지 계속합니다.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-h"><span class="num">3</span> 메트로놈</h3>
+          <div class="bpm-row">
+            <button class="step" id="setBpmMinus" aria-label="빠르기 5 낮추기">−</button>
+            <div class="bpm-num"><b id="setBpm">72</b><small>BPM</small></div>
+            <button class="step" id="setBpmPlus" aria-label="빠르기 5 높이기">＋</button>
+          </div>
+          <div class="presets" role="group" aria-label="빠르기 빠른 선택">
+            <button class="preset" data-bpm="60">60</button>
+            <button class="preset" data-bpm="72">72</button>
+            <button class="preset" data-bpm="80">80</button>
+            <button class="preset" data-bpm="100">100</button>
+          </div>
+          <p class="field-label">박자</p>
+          <div class="seg" role="group" aria-label="박자">
+            <button class="seg-btn" data-meter="4">4/4</button>
+            <button class="seg-btn" data-meter="3">3/4</button>
+            <button class="seg-btn" data-meter="2">2/4</button>
+            <button class="seg-btn" data-meter="6">6/8</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-h"><span class="num">4</span> 기준 피치</h3>
+          <div class="seg" role="group" aria-label="기준 피치">
+            <button class="seg-btn" data-a4="440">A=440Hz</button>
+            <button class="seg-btn" data-a4="442">A=442Hz</button>
+          </div>
+          <p class="hint">관악 합주·학교 밴드는 442Hz가 흔하고, 피아노·오케스트라는 440Hz가 흔합니다. 함께 연주하는 쪽에 맞추세요.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-h"><span class="num">5</span> 시작 방식</h3>
+          <label class="sw">
+            <input type="checkbox" id="setCountIn">
+            <span class="sw-track" aria-hidden="true"><i></i></span>
+            <span class="sw-txt"><b>예비 4박 카운트인</b><small>딴-딴-딴-딴 하고 네 박 뒤에 시작합니다</small></span>
+          </label>
+          <label class="sw">
+            <input type="checkbox" id="setDrone">
+            <span class="sw-track" aria-hidden="true"><i></i></span>
+            <span class="sw-txt"><b>기준음(드론) 같이 재생</b><small>목표음 소리를 깔아 두고 그 위에 불어 봅니다</small></span>
+          </label>
+        </div>
+
+        <div class="card">
+          <h3 class="card-h"><span class="num">6</span> 목표음</h3>
+          <div class="target-pick">
+            <button class="step" id="setNoteMinus" aria-label="목표음 반음 내리기">−</button>
+            <div class="target-pick-name">
+              <b id="setNoteKo">솔</b>
+              <span id="setNoteSci">(G4)</span>
+              <small id="setNoteReal">실음 B♭3</small>
+            </div>
+            <button class="step" id="setNotePlus" aria-label="목표음 반음 올리기">＋</button>
+          </div>
+          <p class="hint" id="noteHint">기보 B♭3 ~ F♯6 안에서 고를 수 있습니다. 반음씩 올리며 롱톤하면 음역 전체를 고르게 단련할 수 있습니다.</p>
+          <button class="mini-btn" id="noteReset">가운데 음(기보 G4)으로</button>
+        </div>
+
+        <button class="big-btn" id="closeSetupBottom">🎷 바로 연습하기</button>
+        <p class="hint center">설정은 이 기기에만 저장됩니다. 로그인도 서버도 없습니다.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════ 2. 정밀 튜너 ══════════════ -->
+    <section class="panel panel-tuner" id="panel-tuner" role="tabpanel" aria-labelledby="tab-tuner" tabindex="0" hidden>
+
+      <div class="inst-chips" role="group" aria-label="악기 선택">
+        <button class="chip" data-inst="soprano">소프라노</button>
+        <button class="chip" data-inst="alto">알토</button>
+        <button class="chip" data-inst="tenor">테너</button>
+        <button class="chip" data-inst="bari">바리톤</button>
+        <button class="chip a4" id="tnA4">A=442</button>
+      </div>
+
+      <div class="tn-card" id="tnCard">
+        <p class="tn-cap">지금 내는 음 <span class="tn-inst-lbl" id="tnInstLbl">알토(E♭) 기보음</span></p>
+        <div class="tn-note">
+          <span id="tnKo">—</span><span class="tn-sci" id="tnSci"></span>
+        </div>
+        <p class="tn-real" id="tnReal">실음 —</p>
+
+        <div class="tn-hz"><b id="tnHz">0.0</b><span class="hz-unit">Hz</span><span class="tn-cents" id="tnCents">—</span></div>
+
+        <div class="gauge tn-gauge" id="tnGauge" role="img" aria-label="음정 게이지, 왼쪽 −50센트에서 오른쪽 +50센트">
+          <span class="g-band" aria-hidden="true"></span>
+          <span class="g-zero" aria-hidden="true"></span>
+          <span class="g-fill" id="tnFill" aria-hidden="true"></span>
+          <span class="g-mark" id="tnMark" aria-hidden="true"></span>
+          <span class="g-scale" aria-hidden="true"><i>−50</i><i>0</i><i>+50</i></span>
+        </div>
+
+        <div class="gauge-foot">
+          <span class="state" id="tnState">마이크를 켜 주세요</span>
+          <span class="stab" id="tnStab">흔들림 —</span>
+        </div>
+
+        <div class="trace-box tall" id="tnTraceBox">
+          <canvas class="trace tn-trace" id="tnTrace" aria-hidden="true"></canvas>
+          <span class="trace-hint" id="tnHint">소리를 5초 이상 길게 내면<br>흔들림(안정도)이 여기에 그려져요</span>
+        </div>
+      </div>
+
+      <button class="big-btn" id="tnMic" aria-pressed="false"><span aria-hidden="true">🎤</span> 마이크 켜기</button>
+
+      <p class="hint">±5센트 안에 들면 초록으로 바뀝니다. 소리를 5초 이상 길게 내면 흔들림(안정도)이 함께 보입니다. 앱 소리와 함께 쓸 때는 이어폰을 쓰면 내 악기 소리만 잡힙니다.</p>
+    </section>
+
+    <!-- ══════════════ 3. 메트로놈 ══════════════ -->
+    <section class="panel panel-metro" id="panel-metro" role="tabpanel" aria-labelledby="tab-metro" tabindex="0" hidden>
+
+      <div class="mt-card">
+        <div class="mt-beats" id="mtBeats" aria-hidden="true"></div>
+        <p class="mt-beat-txt" id="mtBeatTxt">준비</p>
+
+        <div class="bpm-row big">
+          <button class="step" id="mtMinus" aria-label="빠르기 1 낮추기">−</button>
+          <div class="bpm-num"><b id="mtBpmNum">72</b><small>BPM</small></div>
+          <button class="step" id="mtPlus" aria-label="빠르기 1 높이기">＋</button>
+        </div>
+
+        <button class="mini-btn" id="mtTap">👆 탭 템포 <span id="mtTapHint">(두 번 이상 두드리기)</span></button>
+
+        <p class="field-label">박자</p>
+        <div class="seg" id="mtMeter" role="group" aria-label="박자">
+          <button class="seg-btn" data-meter="4">4/4</button>
+          <button class="seg-btn" data-meter="3">3/4</button>
+          <button class="seg-btn" data-meter="2">2/4</button>
+          <button class="seg-btn" data-meter="6">6/8</button>
+        </div>
+
+        <div class="mt-vol">
+          <label for="mtVol">볼륨</label>
+          <input type="range" id="mtVol" min="0" max="100" value="70">
+          <span id="mtVolTxt">70</span>
+        </div>
+
+        <button class="play-btn" id="mtStart" aria-pressed="false">
+          <span class="pb-ico" id="mtStartIco" aria-hidden="true">▶</span>
+          <span class="pb-txt" id="mtStartTxt">메트로놈 시작</span>
+        </button>
+        <p class="hint">1박(강박)은 높은 소리로 울립니다. 휴대폰에서는 첫 탭에 소리가 열리므로, 시작을 누른 뒤부터 정확히 들립니다.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════ 4. 주법·운지 팁 ══════════════ -->
+    <section class="panel panel-guide" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" tabindex="0" hidden>
+      <header class="guide-top">
+        <h2>주법·운지 팁</h2>
+        <p>롱톤을 오래, 고르게, 같은 음정으로 유지하는 것이 색소폰의 바탕입니다. 그림과 함께 천천히 익혀 보세요.</p>
+      </header>
+
+      <article class="card">
+        <h3 class="card-h"><span class="num">1</span> 롱톤 4단계</h3>
+        <svg class="figure" viewBox="0 0 340 112" role="img" aria-label="숨 고르기, 부드러운 시작, 일정하게 유지, 여운 남기기 네 단계 그림">
+          <line x1="34" y1="42" x2="306" y2="42" stroke="#e4d6bd" stroke-width="3" stroke-linecap="round"/>
+          <g font-size="12" font-weight="700" text-anchor="middle">
+            <circle cx="46" cy="42" r="15" fill="#f7e3da" stroke="#b4472e" stroke-width="2"/>
+            <text x="46" y="47" fill="#8f3322">1</text>
+            <circle cx="132" cy="42" r="15" fill="#f7e3da" stroke="#b4472e" stroke-width="2"/>
+            <text x="132" y="47" fill="#8f3322">2</text>
+            <circle cx="218" cy="42" r="15" fill="#f7e3da" stroke="#b4472e" stroke-width="2"/>
+            <text x="218" y="47" fill="#8f3322">3</text>
+            <circle cx="296" cy="42" r="15" fill="#f7e3da" stroke="#b4472e" stroke-width="2"/>
+            <text x="296" y="47" fill="#8f3322">4</text>
+          </g>
+          <g font-size="11.5" fill="#57534a" text-anchor="middle">
+            <text x="46" y="74">숨 고르기</text><text x="46" y="90">4박</text>
+            <text x="132" y="74">부드럽게 시작</text><text x="132" y="90">‘후’</text>
+            <text x="218" y="74">일정하게 유지</text><text x="218" y="90">8~16박</text>
+            <text x="296" y="74">여운 남기기</text><text x="296" y="90">끝맺음</text>
+          </g>
+          <path d="M96 34c4-6 12-6 16 0" stroke="#c08a34" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M182 34c4-6 12-6 16 0" stroke="#c08a34" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M266 34c4-6 12-6 16 0" stroke="#c08a34" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M46 30V18M132 30V18M218 30V18M296 30V18" stroke="#e4d6bd" stroke-width="1"/>
+        </svg>
+        <ol class="steps">
+          <li><b>숨 고르기(4박)</b> — 어깨를 내리고 배로 들이마십니다. 메트로놈 4박에 맞춰 준비합니다.</li>
+          <li><b>부드럽게 시작(‘후’)</b> — 혀로 딱딱 끊지 말고, 따뜻한 숨으로 ‘후’ 하고 엽니다.</li>
+          <li><b>일정하게 유지(8~16박)</b> — 세기가 흔들리지 않게, 튜너의 센트 바가 가운데에 머물게 합니다.</li>
+          <li><b>여운 남기기</b> — 소리를 확 잡아 끊지 말고, 숨이 남은 채로 자연스럽게 닫습니다.</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h3 class="card-h"><span class="num">2</span> 앙부슈르(입 모양)와 호흡</h3>
+        <svg class="figure" viewBox="0 0 340 166" role="img" aria-label="마우스피스와 아랫입술·윗니, 폐와 횡격막 그림">
+          <rect x="24" y="60" width="130" height="24" rx="7" fill="#e8f8f2" stroke="#8dc6b6"/>
+          <path d="M154 52h38a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8h-38z" fill="#0d7a68"/>
+          <path d="M24 84h130" stroke="#8dc6b6" stroke-width="2"/>
+          <path d="M32 100h118" stroke="#2f8f5b" stroke-width="7" stroke-linecap="round"/>
+          <path d="M32 114h92" stroke="#f0b429" stroke-width="5" stroke-linecap="round"/>
+          <path d="M56 56l15-20 15 20z" fill="#fff" stroke="#e2604c" stroke-width="2"/>
+          <text x="71" y="48" font-size="10.5" text-anchor="middle" fill="#b0453a">윗니</text>
+          <text x="172" y="79" font-size="10.5" fill="#eafff8">리드</text>
+          <text x="91" y="134" font-size="11" fill="#26694a" text-anchor="middle">아랫입술은 앞니 위에 살짝</text>
+
+          <path d="M236 32c-13 6-20 17-20 31v46c0 9 6 14 14 14h44c8 0 14-5 14-14V63c0-14-7-25-20-31z" fill="#f5fdfa" stroke="#9fd3c4" stroke-width="2"/>
+          <path d="M262 58c-7 4-10 12-9 21 1 10 4 18 8 23 2 3 5 2 6-1 3-9 3-27 0-36-1-4-3-7-5-7z" fill="#f7b9ae"/>
+          <path d="M286 58c7 4 10 12 9 21-1 10-4 18-8 23-2 3-5 2-6-1-3-9-3-27 0-36 1-4 3-7 5-7z" fill="#f7b9ae"/>
+          <path d="M274 58v46" stroke="#d98b7d" stroke-width="2"/>
+          <path d="M230 108c15 10 29 13 44 13s29-3 44-13" fill="none" stroke="#f0b429" stroke-width="4" stroke-linecap="round"/>
+          <path d="M274 124v13M274 137l-6-7M274 137l6-7" stroke="#c98a10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="274" y="159" font-size="10.5" text-anchor="middle" fill="#7a5a12">횡격막</text>
+          <text x="309" y="50" font-size="10.5" text-anchor="middle" fill="#3d6058">폐</text>
+        </svg>
+        <ul class="bullets">
+          <li><b>아랫입술</b>은 아래 앞니 위에 살짝 얹고, <b>윗니</b>는 마우스피스 위에 얹습니다. 이빨로 물지 않습니다.</li>
+          <li>입꼬리는 살짝 조이되, 목과 턱에 힘을 주지 않습니다. 볼은 부풀리지 않습니다.</li>
+          <li><b>호흡</b>은 어깨가 아니라 배(횡격막)로. 4박 들이마시고, 8박에 걸쳐 일정한 기류로 내보냅니다.</li>
+          <li>소리가 얇아지면 숨이 모자란 것이 아니라, 대개 입이 조여 있거나 기류가 끊긴 것입니다.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3 class="card-h"><span class="num">3</span> 악기별 음역과 음정 경향</h3>
+        <div class="range-map" id="rangeMap"></div>
+        <div class="tendency">
+          <p><span class="dot flat"></span><b>처지기 쉬운 곳</b> — 낮은 음(기보 시♭3·도4·레♭4). 턱을 조금 내리고 입안을 ‘오’처럼 넓게, 복압을 유지합니다.</p>
+          <p><span class="dot ok"></span><b>비교적 안정</b> — 가운데 음(기보 솔4·라4·시4). 튜너로 기준을 잡기 좋은 곳입니다.</p>
+          <p><span class="dot sharp"></span><b>뜨기 쉬운 곳</b> — 팜 키 음역(기보 레5·미♭5·미5·파5)과 고음. 턱을 살짝 내리고 목을 열어 음을 부드럽게 내립니다.</p>
+        </div>
+        <p class="hint">같은 음이라도 악기마다 다릅니다. 소프라노·테너는 고음이 뜨고 저음이 처지는 경향이, 바리톤은 저음이 무겁게 처지는 경향이 흔합니다. 내 악기로 <b>정밀 튜너</b>에서 직접 확인해 보세요.</p>
+      </article>
+
+      <article class="card">
+        <h3 class="card-h"><span class="num">4</span> 운지의 기본</h3>
+        <svg class="figure" viewBox="0 0 340 190" role="img" aria-label="색소폰 관과 왼손·오른손 기본 운지 키 위치 그림">
+          <path d="M180 34c2 30 0 56-6 80-5 20-18 34-34 34-14 0-24-10-24-22 0-11 9-19 19-19" fill="none" stroke="#bfe6da" stroke-width="24" stroke-linecap="round"/>
+          <path d="M180 34c2 30 0 56-6 80-5 20-18 34-34 34" fill="none" stroke="#0d7a68" stroke-width="17" stroke-linecap="round"/>
+          <ellipse cx="102" cy="132" rx="25" ry="18" fill="#f5b820" stroke="#c98a10" stroke-width="4"/>
+          <ellipse cx="96" cy="128" rx="12" ry="7" transform="rotate(-22 96 128)" fill="#0a5347"/>
+          <rect x="172" y="16" width="16" height="23" rx="6" fill="#f5b820" stroke="#c98a10" stroke-width="3" transform="rotate(8 180 27)"/>
+          <circle cx="162" cy="44" r="7" fill="#fff" stroke="#0d7a68" stroke-width="2.4"/>
+          <text x="162" y="47.5" font-size="8" text-anchor="middle" fill="#0d7a68" font-weight="700">8</text>
+          <text x="196" y="60" font-size="10.5" fill="#0a5a4c">옥타브 키</text>
+          <g font-size="9" font-weight="700" text-anchor="middle">
+            <circle cx="174" cy="72" r="9" fill="#fff" stroke="#0d7a68" stroke-width="2.4"/><text x="174" y="75" fill="#0d7a68">B</text>
+            <circle cx="173" cy="94" r="9" fill="#fff" stroke="#0d7a68" stroke-width="2.4"/><text x="173" y="97" fill="#0d7a68">A</text>
+            <circle cx="172" cy="116" r="9" fill="#fff" stroke="#0d7a68" stroke-width="2.4"/><text x="172" y="119" fill="#0d7a68">G</text>
+            <circle cx="160" cy="136" r="9" fill="#fff" stroke="#c98a10" stroke-width="2.4"/><text x="160" y="139" fill="#a06c08">F</text>
+            <circle cx="143" cy="150" r="9" fill="#fff" stroke="#c98a10" stroke-width="2.4"/><text x="143" y="153" fill="#a06c08">E</text>
+            <circle cx="126" cy="157" r="9" fill="#fff" stroke="#c98a10" stroke-width="2.4"/><text x="126" y="160" fill="#a06c08">D</text>
+          </g>
+          <g font-size="10.5" fill="#3d6058">
+            <text x="196" y="76">왼손 검지</text>
+            <text x="195" y="98">왼손 중지</text>
+            <text x="194" y="120">왼손 약지</text>
+          </g>
+          <text x="170" y="182" font-size="10.5" text-anchor="middle" fill="#6d8d84">왼손 B·A·G(위) · 오른손 F·E·D(아래)</text>
+        </svg>
+        <ul class="bullets">
+          <li>왼손이 위, 오른손이 아래입니다. 손가락은 <b>둥글게</b> 세우고 키 위에 가볍게 올립니다.</li>
+          <li>옥타브 키는 왼손 엄지로 <b>밀어 올리기</b>. 누르는 힘이 세면 소리가 갈라집니다.</li>
+          <li>낮은 음은 손가락을 <b>끝까지 닫아</b>야 합니다. 새는 곳이 있으면 소리가 나지 않습니다.</li>
+          <li>손목은 꺾지 말고, 팔 전체가 편안하게 받쳐 주도록 합니다.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3 class="card-h"><span class="num">5</span> 튜너로 음정 잡는 법</h3>
+        <ol class="steps">
+          <li>악기를 다 데운 뒤(2~3분 불고 난 뒤) 조율합니다. 차가운 악기는 음이 낮게 잡힙니다.</li>
+          <li>기준 피치(A=440/442)를 함께 연주하는 팀에 맞춥니다. 혼자일 때는 442Hz가 무난합니다.</li>
+          <li>목표음을 정하고, <b>기준음(드론)</b>을 켠 채 그 소리 위에 5초 이상 길게 붑니다.</li>
+          <li>바늘이 ±5센트 안(초록)에 머물면 그 음은 맞은 것입니다. 세 번 반복해 흔들리지 않는지 봅니다.</li>
+          <li>맞추는 것은 마우스피스뿐 아니라 <b>입안 모양(보이싱)</b>으로 합니다. 마우스피스를 세게 물면 음이 높아지고 소리가 거칠어집니다.</li>
+        </ol>
+        <p class="hint">휴대폰 마이크는 발음보다 반응이 늦습니다. 소리를 낸 뒤 0.5초쯤 지나 표시가 안정되면 그때 값을 읽으세요.</p>
+      </article>
+
+      <article class="card">
+        <h3 class="card-h"><span class="num">6</span> 매일 10분 루틴</h3>
+        <div class="routine">
+          <p><b>2분</b><span>낮은 음부터 기보 시♭3·도4·레♭4 롱톤 (8박씩)</span></p>
+          <p><b>3분</b><span>기보 C4부터 반음씩 위로 올라가며 롱톤, 튜너로 ±5센트 확인</span></p>
+          <p><b>2분</b><span>목표음 하나를 정해 드론 위에서 16박 유지하기</span></p>
+          <p><b>3분</b><span>좋아하는 곡의 느린 부분을 메트로놈 72로, 한 음 한 음 음정 확인</span></p>
+        </div>
+        <p class="hint">매일 짧게가 몸에 붙습니다. 소리가 갈라지거나 입이 아프면 그날은 거기서 멈추세요.</p>
+      </article>
+
+      <footer class="guide-foot">
+        <p>색소폰 롱톤·음정 연습 · 1차 시범판</p>
+        <p>모든 소리는 이 기기 안에서만 처리됩니다. 로그인·서버 저장이 없습니다.</p>
+      </footer>
+    </section>
+
+  </main>
+
+  <footer class="foot" id="siteFoot">
+    <p>색소폰 롱톤·음정 연습 · 1차 시범판</p>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
