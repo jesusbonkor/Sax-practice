@@ -113,6 +113,25 @@
     setTimeout(go, 400);
   }
 
+  /* 표지에서 한 번: master 파이프라인을 통해 무음/초저음으로 그래프를 데웁니다. */
+  function warmAudio() {
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      var src = ctx.createBufferSource();
+      src.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+      src.connect(ctx.master);
+      src.start(0);
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      g.gain.value = 0.0001;
+      o.frequency.value = 220;
+      o.connect(g); g.connect(ctx.master);
+      o.start(); o.stop(ctx.currentTime + 0.06);
+    } catch (e) {}
+    if (ctx.state !== 'running') { try { ctx.resume(); } catch (e) {} }
+  }
+
   function resumeAudio() {
     var ctx = beginAudio();
     if (!ctx) return Promise.resolve(null);
@@ -427,12 +446,14 @@
     var res = detectPitch(mic.buf, mic.ctx.sampleRate);
     if (!res || !res.freq || !isFinite(res.freq) || res.freq < 50 || res.freq > 1800) {
       mic.silentSince = mic.silentSince || ts;
+      mic.level = (mic.level || 0) * 0.9;
       if (mic.hist.length) mic.hist = [];
       mic.lastPitch = null;
       if (ts - mic.silentSince > 260) showSilence();
       return;
     }
     mic.silentSince = 0;
+    mic.level = Math.min(1, res.rms * 9);
     mic.hist.push(res.freq);
     if (mic.hist.length > 5) mic.hist.shift();
     var f = median(mic.hist);
@@ -501,7 +522,14 @@
     if (at > 150) {
       lst.textContent = '다른 음이에요 — ' + koName(written) + '(' + enName(written, false) + ')';
       lst.className = 'state bad';
-    } else if (at <= 5) { lst.textContent = '정확함'; lst.className = 'state good'; }
+    } else if (at <= 5) {
+      lst.textContent = '정확함'; lst.className = 'state good';
+      if (!mic.happyAt || ts - mic.happyAt > 2400) {
+        mic.happyAt = ts;
+        var mini = $('#miniSax');
+        if (mini) { mini.classList.remove('happy'); void mini.offsetWidth; mini.classList.add('happy'); }
+      }
+    }
     else if (at <= 12) { lst.textContent = '거의 맞음'; lst.className = 'state near'; }
     else if (at <= 30) { lst.textContent = centsTarget < 0 ? '조금 낮음' : '조금 높음'; lst.className = 'state ' + (centsTarget < 0 ? 'low' : 'high'); }
     else { lst.textContent = centsTarget < 0 ? '낮음' : '높음'; lst.className = 'state ' + (centsTarget < 0 ? 'low' : 'high'); }
@@ -580,6 +608,23 @@
   }
 
   /* ═══════════ 7. 궤적 그리기 ═══════════ */
+  function drawWave(canvas, c, w, h, level) {
+    var t = performance.now() / 1000;
+    var mid = h / 2;
+    var amp = Math.min(h / 2 - 3, 3.5 + (level || 0) * (h / 2 - 5));
+    for (var k = 0; k < 2; k++) {
+      c.beginPath();
+      for (var x = 0; x <= w; x += 3) {
+        var ph = x / w * Math.PI * 4 + t * (k ? 2.1 : 1.5) + k * 1.2;
+        var y = mid + Math.sin(ph) * amp * (0.55 + 0.45 * Math.sin(t * 0.8 + x / w * 3));
+        if (x === 0) c.moveTo(x, y); else c.lineTo(x, y);
+      }
+      c.strokeStyle = k ? 'rgba(240,180,41,.35)' : 'rgba(13,122,104,.32)';
+      c.lineWidth = k ? 1.6 : 2;
+      c.stroke();
+    }
+  }
+
   function drawTrace(canvas, pts, secs) {
     if (!canvas) return;
     var dpr = window.devicePixelRatio || 1;
@@ -591,7 +636,7 @@
     if (!c) return;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, w, h);
-
+    if (pts.length < 2) { drawWave(canvas, c, w, h, mic.on ? (mic.level || 0) : 0); return; }
 
     var mid = h / 2, half = h / 2 - 3;
     var band = (5 / 50) * half;
@@ -997,6 +1042,7 @@
   function bindCover() {
     $('#coverStart').addEventListener('click', function () {
       var ctx = beginAudio();
+      warmAudio();
       whenRunning(ctx, function () { playChime(); });
       hideCover();
       showTab('lt');
@@ -1217,6 +1263,8 @@
   /* ═══════════ 15. 시작 ═══════════ */
   function init() {
     loadState();
+    /* 첫 터치 전에 컨텍스트를 만들어 두고(잠금 상태), 표지 버튼에서 resume+웜업 */
+    ensureAudio();
     /* 유효값 보정 */
     state.target = clamp(state.target, WRITTEN_LOW, WRITTEN_HIGH);
     state.bpm = clamp(state.bpm, 40, 160);
